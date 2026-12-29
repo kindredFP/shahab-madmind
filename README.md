@@ -54,8 +54,8 @@ shahab-madmind/
 ```
 
 Both photos — Shahab's portrait and the free-program tablet cover — are
-embedded directly in `index.html`. There is no `assets/` or `images/`
-folder to upload, so the single HTML file can be deployed on its own.
+embedded directly in `index.html`. Apart from `sample-program.pdf`, there
+is no `assets/` or `images/` folder to upload.
 
 ## Preview locally
 

@@ -50,9 +50,11 @@ Remove it before launch.
 shahab-madmind/
 ├── index.html           # the whole site — markup, styles, scripts, and photos
 ├── sample-program.pdf   # placeholder free program (test only)
-├── .nojekyll            # tells GitHub Pages to skip Jekyll
+├── .github/workflows/
+│   └── deploy.yml       # builds the blog and deploys the site to GitHub Pages
+├── .nojekyll            # only used if Pages deploys from a branch again
 ├── .pages.yml           # Pages CMS config for the trial blog
-├── blog/                # trial Astro blog (not published yet; see blog/README.md)
+├── blog/                # trial Astro blog, published at /blog/ (see blog/README.md)
 └── README.md            # this file
 ```
 
@@ -75,14 +77,21 @@ so use your own address and delete it afterwards.
 
 ## Deploy
 
-GitHub Pages serves the preview from the `main` branch. Merging a pull
-request into `main` deploys it to https://palattao.net/shahab-madmind/
-within a minute or two. There is nothing to upload by hand, and pushing
-other branches deploys nothing. Check the "pages build and deployment"
-run in the repository's Actions tab if a change doesn't appear.
+The "Deploy to GitHub Pages" workflow (`.github/workflows/deploy.yml`)
+runs on every push to `main`, including merged pull requests. You can
+also run it by hand from the repository's Actions tab. It builds the blog,
+then publishes:
 
-Keep `.nojekyll`: it makes GitHub Pages serve the files as they are
-instead of building them with Jekyll, which fails on the blog's files.
+- `index.html` and `sample-program.pdf` at https://palattao.net/shahab-madmind/
+- the blog at https://palattao.net/shahab-madmind/blog/
+
+There is nothing to upload by hand, and pushing other branches deploys
+nothing. Only the files the workflow copies are published, so a new file
+at the repository root also needs adding to its "Assemble site" step.
+
+The repository's Pages setting must be **Settings → Pages → Build and
+deployment → Source: GitHub Actions**. `.nojekyll` only matters if that
+is switched back to "Deploy from a branch".
 
 `sample-program.pdf` is a one-page placeholder marked as a test. Replace
 it with the real program before launch. MailerLite sends it: an

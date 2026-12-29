@@ -17,7 +17,8 @@ A clean, professional one-page website for trainer **Shahab Nilgiri** of
   Specialist, and Agatsu Kettlebell Specialist
 - Free 4-week MadMind workout program, with its three benefits:
   gain self-confidence, improved muscle tone and strength, and
-  increased energy levels
+  increased energy levels. The sign-up form sends the visitor's name and
+  email to a MailerLite form, which adds them to the list
 - Three coaching options: MadMind Training (in person or Zoom),
   8-week Online Fitness Coaching, and Youth Development & Performance
   Training. Each has a "Book A Call With Me" button that opens
@@ -37,7 +38,8 @@ A clean, professional one-page website for trainer **Shahab Nilgiri** of
   15-minute call
 - About Shahab — his story and credentials
 - Client testimonials (Jessica, Ryan A., and Blake M.)
-- On-page booking form — no app opens when a visitor taps Book
+- On-page booking form that drafts a message to text to Shahab — no app
+  opens when a visitor taps Book
 
 The page has a `noindex, nofollow` robots tag while it is a preview.
 Remove it before launch.
@@ -46,19 +48,35 @@ Remove it before launch.
 
 ```text
 shahab-madmind/
-├── index.html   # the whole site — markup, styles, scripts, and photos
-└── README.md    # this file
+├── index.html           # the whole site — markup, styles, scripts, and photos
+├── sample-program.pdf   # placeholder free program (test only)
+└── README.md            # this file
 ```
 
 Both photos — Shahab's portrait and the free-program tablet cover — are
-embedded directly in `index.html`. There is no `assets/` or `images/`
-folder to upload, so the single HTML file can be deployed on its own.
+embedded directly in `index.html`. Apart from `sample-program.pdf`, there
+is no `assets/` or `images/` folder to upload.
 
 ## Preview locally
 
-Open `index.html` in any browser. No build step, server, or dependencies
-are required; the only external request is Google Fonts. Links to
-Calendly and Udemy open their respective sites.
+Serve the folder with a local web server. The free-program form can't
+submit from a file opened directly in the browser.
+
+```sh
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000/. There is no build step and there are no
+dependencies. Each test sign-up creates a real subscriber in MailerLite,
+so use your own address and delete it afterwards.
+
+## Files to upload
+
+Upload `index.html` and `sample-program.pdf` to `shahab-madmind/`.
+`sample-program.pdf` is a one-page placeholder marked as a test. Replace
+it with the real program before launch. MailerLite sends it: an
+automation emails new subscribers a link to
+https://palattao.net/shahab-madmind/sample-program.pdf.
 
 ## Before final launch — confirm with Shahab
 
@@ -71,13 +89,23 @@ Calendly and Udemy open their respective sites.
       @shahab_madmind.
 - [ ] The free-program tablet cover art spells his name "NIGRILNI" —
       that typo is in the original artwork and needs a corrected cover.
-- [ ] A real email or form service if signups should be collected
-      automatically instead of by text message.
+- [ ] Mailing address and contact email for the consent text under the
+      free-program button (placeholders in `index.html` for now).
+- [ ] The real 4-week program PDF to replace `sample-program.pdf`.
+- [ ] A privacy policy page, then link it from the consent text.
+
+## MailerLite setup
+
+- reCAPTCHA must be turned off in the MailerLite form's settings. The site
+  posts to the form directly and doesn't load Google's reCAPTCHA script.
+- Create an automation: when a subscriber joins the form's group, send an
+  email with a link to the program PDF.
+- If double opt-in is on, subscribers confirm by email before the
+  automation runs.
 
 ## Later
 
-- Free program sign-up emails the PDF and adds the person to a MailerLite
-  list, with clear consent wording.
+- Free program sign-up: being tested on the `mailerlite-test` branch.
 - New free-program thumbnail and better photos.
 - Multi-page version: Home, Youth Development, Corporate, Blog,
   About/Contact.

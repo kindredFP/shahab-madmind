@@ -1,0 +1,52 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 1068 >>
+stream
+1 0.776 0.102 rg 0 712 612 80 re f
+BT /F2 30 Tf 0.05 0.11 0.18 rg 54 742 Td (TEST FILE - PLACEHOLDER ONLY) Tj ET
+BT /F2 26 Tf 0.05 0.11 0.18 rg 54 640 Td (MadMind 4-Week Workout Program) Tj ET
+BT /F1 15 Tf 0.36 0.40 0.47 rg 54 612 Td (Sample PDF for testing the free-program sign-up.) Tj ET
+0.05 0.11 0.18 RG 2 w 54 590 m 558 590 l S
+BT /F1 13 Tf 0.05 0.11 0.18 rg 54 556 Td (This is not the real program. It exists only to check that the MailerLite) Tj ET
+BT /F1 13 Tf 0.05 0.11 0.18 rg 54 536 Td (sign-up and automation email deliver a PDF to new subscribers.) Tj ET
+BT /F2 14 Tf 0.05 0.11 0.18 rg 54 496 Td (Week 1 - Mentality) Tj ET
+BT /F2 14 Tf 0.05 0.11 0.18 rg 54 470 Td (Week 2 - Adaptation) Tj ET
+BT /F2 14 Tf 0.05 0.11 0.18 rg 54 444 Td (Week 3 - Discipline) Tj ET
+BT /F2 14 Tf 0.05 0.11 0.18 rg 54 418 Td (Week 4 - Putting it together) Tj ET
+BT /F1 13 Tf 0.05 0.11 0.18 rg 54 378 Td (Replace this file with the real program before launch.) Tj ET
+BT /F1 11 Tf 0.36 0.40 0.47 rg 54 60 Td (MadMind Coaching - Shahab Nilgiri - sample-program.pdf \(test\)) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Title (TEST - MadMind sample program placeholder) /Author (MadMind Coaching) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000001371 00000 n 
+0000001441 00000 n 
+0000001516 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+1615
+%%EOF

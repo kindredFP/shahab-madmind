@@ -1,0 +1,41 @@
+media:
+  input: blog/src/assets/posts
+  output: ../../assets/posts
+  categories: [image]
+
+content:
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: blog/src/content/posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    subfolders: false
+    view:
+      fields: [title, date]
+      primary: title
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: summary
+        label: Summary
+        type: text
+      - name: cover
+        label: Cover image
+        type: image
+      - name: body
+        label: Body
+        type: rich-text
+
+settings:
+  config: false

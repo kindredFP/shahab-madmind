@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" fill="#0d1b2e"/>
+  <rect x="0" y="720" width="1600" height="180" fill="#14273f"/>
+  <text x="96" y="300" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="200" fill="none" stroke="#ffc61a" stroke-opacity=".5" stroke-width="4">MAD</text>
+  <text x="96" y="520" font-family="Arial, sans-serif" font-weight="700" font-size="88" fill="#ffffff">Sample cover image</text>
+  <rect x="96" y="560" width="220" height="14" rx="7" fill="#ffc61a"/>
+  <text x="96" y="830" font-family="Arial, sans-serif" font-weight="700" font-size="44" fill="#c6d2e2" letter-spacing="6">MADMIND COACHING · TEST</text>
+</svg>

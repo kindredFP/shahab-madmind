@@ -1,0 +1,74 @@
+:root {
+  --ink: #101826; --ink-2: #2b3648; --muted: #5b6779;
+  --paper: #ffffff; --wash: #f2f5f9; --wash-2: #e8edf4;
+  --navy: #0d1b2e; --navy-2: #14273f;
+  --yellow: #ffc61a; --yellow-soft: #fff3cf;
+  --line: #dbe2ec; --radius: 18px;
+  --shadow: 0 18px 44px rgba(13, 27, 46, .10);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Public Sans", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: "Archivo", system-ui, sans-serif; line-height: 1.1; letter-spacing: -.02em; margin: 0; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+.wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+.wrap-narrow { width: min(720px, 100% - 40px); margin-inline: auto; }
+
+.site-header { border-bottom: 1px solid var(--line); background: #fff; }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand-mark {
+  width: 42px; height: 42px; border-radius: 10px; flex: none;
+  display: grid; place-items: center;
+  background: var(--navy); color: var(--yellow);
+  font-family: "Archivo", sans-serif; font-weight: 900; font-size: 15px; letter-spacing: .02em;
+}
+.brand-name { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 18px; letter-spacing: .06em; line-height: 1.1; }
+.brand-sub { display: block; font-size: 12px; color: var(--muted); letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+.back-link { font-weight: 700; font-size: 15px; color: var(--ink-2); text-decoration: none; padding: 10px 4px; }
+.back-link:hover { text-decoration: underline; }
+
+.page-head { background: var(--navy); color: #fff; padding: 56px 0 60px; }
+.kicker {
+  display: flex; align-items: center; gap: 10px; margin: 0 0 14px;
+  font-weight: 800; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--yellow);
+}
+.kicker::before { content: ""; width: 30px; height: 4px; background: var(--yellow); border-radius: 2px; }
+.page-head h1 { font-size: clamp(36px, 5vw, 56px); font-weight: 900; text-transform: uppercase; }
+.page-head p { color: #c6d2e2; font-size: 17px; margin: 14px 0 0; max-width: 34em; }
+
+.post-list { list-style: none; margin: 0; padding: 56px 0 84px; display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.post-card {
+  height: 100%; display: flex; flex-direction: column; overflow: hidden;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  text-decoration: none; transition: box-shadow .15s ease, border-color .15s ease;
+}
+.post-card:hover { box-shadow: var(--shadow); border-color: var(--ink-2); }
+.post-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.post-card-body { padding: 24px 26px 28px; }
+.post-card h2 { font-size: 23px; margin-top: 8px; }
+.post-card p { color: var(--muted); font-size: 15.5px; margin: 10px 0 0; }
+.post-date { font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #9a7400; }
+.empty-state { padding: 56px 0 84px; color: var(--muted); }
+
+.post { padding: 48px 0 84px; }
+.post-cover { width: 100%; border-radius: var(--radius); margin-bottom: 32px; }
+.post h1 { font-size: clamp(32px, 4.6vw, 48px); font-weight: 800; margin-top: 10px; }
+.post-summary { font-size: 19px; color: var(--ink-2); margin: 16px 0 0; }
+.post-body { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--line); font-size: 17px; color: var(--ink-2); }
+.post-body h2 { font-size: 28px; margin: 36px 0 12px; color: var(--ink); }
+.post-body h3 { font-size: 22px; margin: 28px 0 10px; color: var(--ink); }
+.post-body img { border-radius: 12px; margin: 24px 0; }
+.post-body blockquote { border-left: 5px solid var(--yellow); margin: 28px 0; padding: 4px 0 4px 20px; font-family: "Archivo", sans-serif; font-weight: 700; font-size: 20px; color: var(--ink); }
+.post-body a { font-weight: 700; text-underline-offset: 3px; }
+
+.site-footer { background: var(--navy); color: #93a5bc; padding: 30px 0 38px; font-size: 14.5px; }
+.site-footer b { color: #fff; font-family: "Archivo", sans-serif; letter-spacing: .05em; }

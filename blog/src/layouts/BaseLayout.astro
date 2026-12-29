@@ -1,0 +1,46 @@
+---
+import '../styles/global.css';
+import { blogHomeUrl, mainSiteUrl } from '../lib/urls';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Training, mindset and nutrition notes from MadMind Coaching.' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href={blogHomeUrl}>
+          <span class="brand-mark" aria-hidden="true">MM</span>
+          <span>
+            <span class="brand-name">MADMIND</span>
+            <span class="brand-sub">Blog</span>
+          </span>
+        </a>
+        <a class="back-link" href={mainSiteUrl}>&larr; MadMind Coaching</a>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap"><b>MADMIND COACHING</b> · Shahab Nilgiri · Milton &amp; the GTA</div>
+    </footer>
+  </body>
+</html>

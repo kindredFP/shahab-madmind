@@ -50,12 +50,15 @@ Remove it before launch.
 shahab-madmind/
 ├── index.html           # the whole site — markup, styles, scripts, and photos
 ├── sample-program.pdf   # placeholder free program (test only)
+├── .nojekyll            # tells GitHub Pages to skip Jekyll
+├── .pages.yml           # Pages CMS config for the trial blog
+├── blog/                # trial Astro blog (not published yet; see blog/README.md)
 └── README.md            # this file
 ```
 
 Both photos — Shahab's portrait and the free-program tablet cover — are
-embedded directly in `index.html`. Apart from `sample-program.pdf`, there
-is no `assets/` or `images/` folder to upload.
+embedded directly in `index.html`. There is no `assets/` or `images/`
+folder.
 
 ## Preview locally
 
@@ -70,9 +73,17 @@ Then open http://localhost:8000/. There is no build step and there are no
 dependencies. Each test sign-up creates a real subscriber in MailerLite,
 so use your own address and delete it afterwards.
 
-## Files to upload
+## Deploy
 
-Upload `index.html` and `sample-program.pdf` to `shahab-madmind/`.
+GitHub Pages serves the preview from the `main` branch. Merging a pull
+request into `main` deploys it to https://palattao.net/shahab-madmind/
+within a minute or two. There is nothing to upload by hand, and pushing
+other branches deploys nothing. Check the "pages build and deployment"
+run in the repository's Actions tab if a change doesn't appear.
+
+Keep `.nojekyll`: it makes GitHub Pages serve the files as they are
+instead of building them with Jekyll, which fails on the blog's files.
+
 `sample-program.pdf` is a one-page placeholder marked as a test. Replace
 it with the real program before launch. MailerLite sends it: an
 automation emails new subscribers a link to

@@ -17,8 +17,9 @@ A clean, professional one-page website for trainer **Shahab Nilgiri** of
   Specialist, and Agatsu Kettlebell Specialist
 - Free 4-week MadMind workout program, with its three benefits:
   gain self-confidence, improved muscle tone and strength, and
-  increased energy levels. The sign-up form sends the visitor's name and
-  email to a MailerLite form, which adds them to the list
+  increased energy levels. The sign-up form posts the visitor's name and
+  email to AWeber, which adds them to the list and sends them back to the
+  page with a confirmation message
 - Three coaching options: MadMind Training (in person or Zoom),
   8-week Online Fitness Coaching, and Youth Development & Performance
   Training. Each has a "Book A Call With Me" button that opens
@@ -73,8 +74,8 @@ python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000/. There is no build step and there are no
-dependencies. Each test sign-up creates a real subscriber in MailerLite,
-so use your own address and delete it afterwards.
+dependencies. Each test sign-up creates a real subscriber in AWeber, so
+use your own address and delete it afterwards.
 
 ## Deploy
 
@@ -95,8 +96,8 @@ deployment → Source: GitHub Actions**. `.nojekyll` only matters if that
 is switched back to "Deploy from a branch".
 
 `sample-program.pdf` is a one-page placeholder marked as a test. Replace
-it with the real program before launch. MailerLite sends it: an
-automation emails new subscribers a link to
+it with the real program before launch. AWeber sends it: a campaign
+emails new subscribers a link to
 https://palattao.net/shahab-madmind/sample-program.pdf.
 
 ## Pull request check
@@ -125,18 +126,26 @@ Both workflows have an "Assemble site" step. Change them together.
       @shahab_madmind.
 - [ ] The free-program tablet cover art spells his name "NIGRILNI" —
       that typo is in the original artwork and needs a corrected cover.
-- [ ] A mailing address for the footer of MailerLite emails. Canada's
+- [ ] A mailing address for the footer of AWeber emails. Canada's
       anti-spam law (CASL) requires the sender's address in them.
 - [ ] The real 4-week program PDF to replace `sample-program.pdf`.
 - [ ] A privacy policy page, then link it from the consent text.
 
-## MailerLite setup
+## AWeber setup
 
-- The site posts sign-ups straight to the MailerLite form, so reCAPTCHA
-  stays off in the form's settings.
-- Double opt-in is on: new subscribers stay Unconfirmed until they click
-  the link in MailerLite's confirmation email.
-- An automation then emails them a link to
+- The form in `index.html` posts to AWeber's
+  `https://www.aweber.com/scripts/addlead.pl`. Its hidden `listname`
+  field holds the list's unique ID. Replace the `AWEBER_LIST_ID`
+  placeholder with it before launch: in AWeber, open **List Options →
+  List Settings** and copy the list's unique ID (it starts with
+  `awlist`).
+- AWeber returns visitors to the page with `?signup=new` (new
+  subscribers) or `?signup=onlist` (already subscribed), and the page
+  shows the matching message. The script builds these return addresses
+  from the current page, so they keep working on a new domain.
+- Confirmed opt-in is on: new subscribers stay Unconfirmed until they
+  click the link in AWeber's confirmation email.
+- A campaign then emails them a link to
   https://palattao.net/shahab-madmind/sample-program.pdf.
 - Delete test subscribers after testing.
 

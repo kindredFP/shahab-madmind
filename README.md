@@ -133,12 +133,14 @@ Both workflows have an "Assemble site" step. Change them together.
 
 ## AWeber setup
 
-- The form in `index.html` posts to AWeber's
-  `https://www.aweber.com/scripts/addlead.pl`. Its hidden `listname`
-  field holds the list's unique ID. Replace the `AWEBER_LIST_ID`
-  placeholder with it before launch: in AWeber, open **List Options →
-  List Settings** and copy the list's unique ID (it starts with
-  `awlist`).
+- The form in `index.html` uses Francis's test AWeber account for now:
+  it posts to `https://palattao.optin.com/scripts/addlead.pl` with list
+  `awlist6993462` and web form `267221207`. Before launch, copy these
+  from the raw HTML of a form in Shahab's own AWeber account: the form
+  `action`, the `listname` and `meta_web_form_id` values, and the
+  `displays.htm` image address (it counts form views).
+- On submit, the page tags the subscriber with where they came from
+  (`referrer_` plus the referring page, or `referrer_direct`).
 - AWeber returns visitors to the page with `?signup=new` (new
   subscribers) or `?signup=onlist` (already subscribed), and the page
   shows the matching message. The script builds these return addresses

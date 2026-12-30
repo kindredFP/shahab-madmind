@@ -1,0 +1,46 @@
+name: PR build check
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-build-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: blog/package-lock.json
+
+      - name: Install blog dependencies
+        working-directory: blog
+        run: npm ci
+
+      - name: Build blog
+        working-directory: blog
+        run: npm run build
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp index.html sample-program.pdf _site/
+          cp -R blog/dist _site/blog
+
+      - name: Check site files
+        run: |
+          for file in index.html sample-program.pdf blog/index.html; do
+            test -f "_site/$file" || { echo "Missing _site/$file"; exit 1; }
+          done

@@ -51,7 +51,8 @@ shahab-madmind/
 ├── index.html           # the whole site — markup, styles, scripts, and photos
 ├── sample-program.pdf   # placeholder free program (test only)
 ├── .github/workflows/
-│   └── deploy.yml       # builds the blog and deploys the site to GitHub Pages
+│   ├── deploy.yml       # builds the blog and deploys the site to GitHub Pages
+│   └── check.yml        # builds the site on pull requests, without deploying
 ├── .nojekyll            # only used if Pages deploys from a branch again
 ├── .pages.yml           # Pages CMS config for the trial blog
 ├── blog/                # trial Astro blog, published at /blog/ (see blog/README.md)
@@ -97,6 +98,20 @@ is switched back to "Deploy from a branch".
 it with the real program before launch. MailerLite sends it: an
 automation emails new subscribers a link to
 https://palattao.net/shahab-madmind/sample-program.pdf.
+
+## Pull request check
+
+The "PR build check" workflow (`.github/workflows/check.yml`) runs on
+every pull request into `main` and on each new push to it. It builds the
+blog and assembles the site the same way as the deploy, but publishes
+nothing. A green check on the pull request means the merge will deploy.
+The check doesn't block merging.
+
+Pages CMS saves go straight to `main`, so they skip the check. If one
+breaks the build, the deploy fails and the live site stays on the last
+good version.
+
+Both workflows have an "Assemble site" step. Change them together.
 
 ## Before final launch — confirm with Shahab
 

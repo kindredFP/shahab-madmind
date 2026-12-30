@@ -104,29 +104,31 @@ https://palattao.net/shahab-madmind/sample-program.pdf.
 - [ ] Youth training: in person, online or both; ages; and whether Sport
       Specific Training merges with it.
 - [ ] Whether Life Coaching is removed completely.
-- [ ] Real coaching photo to replace the About placeholder panel.
+- [ ] A real training-session photo for the About section, which reuses
+      the hero portrait for now.
 - [ ] Second Instagram handle, @shahab_mentalitycoach, alongside
       @shahab_madmind.
 - [ ] The free-program tablet cover art spells his name "NIGRILNI" —
       that typo is in the original artwork and needs a corrected cover.
-- [ ] Mailing address and contact email for the consent text under the
-      free-program button (placeholders in `index.html` for now).
+- [ ] A mailing address for the footer of MailerLite emails. Canada's
+      anti-spam law (CASL) requires the sender's address in them.
 - [ ] The real 4-week program PDF to replace `sample-program.pdf`.
 - [ ] A privacy policy page, then link it from the consent text.
 
 ## MailerLite setup
 
-- reCAPTCHA must be turned off in the MailerLite form's settings. The site
-  posts to the form directly and doesn't load Google's reCAPTCHA script.
-- Create an automation: when a subscriber joins the form's group, send an
-  email with a link to the program PDF.
-- If double opt-in is on, subscribers confirm by email before the
-  automation runs.
+- The site posts sign-ups straight to the MailerLite form, so reCAPTCHA
+  stays off in the form's settings.
+- Double opt-in is on: new subscribers stay Unconfirmed until they click
+  the link in MailerLite's confirmation email.
+- An automation then emails them a link to
+  https://palattao.net/shahab-madmind/sample-program.pdf.
+- Delete test subscribers after testing.
 
 ## Later
 
-- Free program sign-up: being tested on the `mailerlite-test` branch.
 - New free-program thumbnail and better photos.
 - Multi-page version: Home, Youth Development, Corporate, Blog,
   About/Contact.
-- Custom domain and Cloudflare hosting with automatic builds.
+- Custom domain and Cloudflare hosting. Builds and deploys already run
+  automatically through GitHub Actions.
